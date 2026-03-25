@@ -1,73 +1,98 @@
-# React + TypeScript + Vite
+# 🏆 Community League
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Grassroots league management for schools, small teams & communities.**
 
-Currently, two official plugins are available:
+A web-based platform that lets anyone create and manage their own football league — with standings, fixtures, live match tracking, and player stats that feel as legitimate as the professional stuff.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![React](https://img.shields.io/badge/React-18-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue) ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4-blue) ![Vite](https://img.shields.io/badge/Vite-6-purple)
 
-## React Compiler
+## Live Preview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**[→ View Live Demo](https://adedhayor.github.io/community-league/)**
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Public league pages** — Standings, fixtures, match detail, team & player profiles. No login required.
+- **League setup wizard** — Create a league in under 90 seconds with smart defaults.
+- **Match event logger** — Log goals, cards, and subs in real-time from pitch-side. Designed for mobile.
+- **Auto-calculated standings** — Points, goal difference, and form indicators update as results come in.
+- **Role-based access** — Owner → Team Lead → Player hierarchy with scoped permissions.
+- **Team identity** — Each team's primary color is used dynamically across badges, headers, and profiles.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Screens
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Public | Dashboard | Match Day |
+|--------|-----------|-----------|
+| League Directory | Owner Dashboard | Schedule Match |
+| League Home + Standings | Create League Wizard | Match Event Logger |
+| Match Detail + Timeline | Squad Management | Post-Match Summary |
+| Team Profile | Members & Roles | |
+| Player Profile | League Settings | |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Tech Stack
+
+- **Frontend**: React 18 + TypeScript + Vite
+- **Styling**: Tailwind CSS + CSS custom properties (design tokens)
+- **Routing**: React Router v6
+- **Icons**: Lucide React
+- **Data**: Mock data layer (API-ready shapes matching the backend PRD)
+- **Deployment**: GitHub Pages
+
+## Design Direction
+
+**"Pitch"** — a dual-tone system:
+- Dark surfaces for public/broadcast screens (standings, scores, match detail)
+- Light surfaces for admin/productivity screens (dashboard, forms, settings)
+- Warm amber (`#F59E0B`) accent for energy and action
+- Team colors used dynamically wherever teams appear
+
+## Getting Started
+
+```bash
+# Clone
+git clone https://github.com/Adedhayor/community-league.git
+cd community-league
+
+# Install
+npm install
+
+# Dev server
+npm run dev
+
+# Build
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Backend Integration
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+This frontend is designed to connect to a **C# ASP.NET Core** backend with **MongoDB Atlas**. All TypeScript interfaces in `src/types/` match the PRD entity shapes exactly. To connect:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Create an API client in `src/lib/api.ts`
+2. Replace mock data imports with API calls via React Query
+3. Wire auth context to real JWT endpoints
+4. Connect the match event logger to the MatchEvent POST endpoint
+
+## Project Structure
+
 ```
+src/
+├── components/
+│   ├── ui/          # Button, Badge, Card, Input, FormDots, etc.
+│   ├── layout/      # PublicLayout, DashboardLayout
+│   ├── standings/   # StandingsTable, FormDots
+│   ├── match/       # ScoreCard, EventTimeline, EventLogger
+│   ├── team/        # TeamCard, SquadList
+│   └── league/      # LeagueCard, LeagueHeader
+├── pages/
+│   ├── public/      # Directory, LeagueHome, MatchDetail, TeamProfile, PlayerProfile
+│   ├── dashboard/   # OwnerDashboard, CreateLeague, SquadManagement
+│   ├── matchday/    # ScheduleMatch, EventLogger, PostMatch
+│   └── auth/        # Login, Register, AcceptInvite
+├── data/mock.ts     # Complete mock dataset
+├── types/index.ts   # TypeScript interfaces matching PRD
+└── styles/tokens.css # Design tokens
+```
+
+## License
+
+MIT
